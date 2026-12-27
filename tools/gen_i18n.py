@@ -2,6 +2,9 @@
 # Generates path-based language variants (/, /de/, /ku/) with hreflang from the
 # existing trilingual source files. Run from the repo root.
 import os
+from functools import lru_cache
+from hashlib import sha256
+from pathlib import Path
 from html.parser import HTMLParser
 
 ROOT = os.getcwd()
@@ -185,6 +188,11 @@ def jsonld(lang):
     ) % (u, IMG)
 
 # ---------------------------------------------------------------- builders
+@lru_cache(maxsize=None)
+def asset_url(path):
+    digest = sha256((Path(ROOT) / path.lstrip("/")).read_bytes()).hexdigest()[:12]
+    return f"{path}?v={digest}"
+
 def build_head(lang, page):
     L = []
     L.append("<!DOCTYPE html>")
@@ -216,10 +224,10 @@ def build_head(lang, page):
     if page == "home":
         head += jsonld(lang)
     head += (
-        '  <link rel="stylesheet" href="/css/style.css">\n'
+        f'  <link rel="stylesheet" href="{asset_url("/css/style.css")}">\n'
         '  <link rel="icon" type="image/png" href="/favicon.png">\n'
         '  <link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
-        '  <script src="/js/theme.js"></script>\n'
+        f'  <script src="{asset_url("/js/theme.js")}"></script>\n'
         "</head>"
     )
     return head
@@ -270,7 +278,7 @@ def build_footer(lang, page):
     return "    <footer>\n      <p>\n        %s\n      </p>\n    </footer>" % inner
 
 def build_scripts(page):
-    return "\n".join('  <script src="%s"></script>' % s for s in END_SCRIPTS[page])
+    return "\n".join('  <script src="%s"></script>' % (asset_url(s) if s == '/js/collapse.js' else s) for s in END_SCRIPTS[page])
 
 def build_page(lang, page, content):
     parts = [
