@@ -3,35 +3,35 @@
   // Language is determined by the URL path (/, /de/, /ku/), not by JS.
   var theme = null;
   try { theme = localStorage.getItem("theme"); } catch (e) {}
-  if (theme === "light") {
-    document.documentElement.setAttribute("data-theme", "light");
+  var root = document.documentElement;
+  if (theme === "dark") {
+    root.setAttribute("data-theme", "dark");
   }
 
-  function curTheme() {
-    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  function nextTheme() {
+    return root.getAttribute("data-theme") === "dark" ? "light" : "dark";
   }
 
   function updateThemeLabel() {
     var tb = document.getElementById("theme-toggle");
     if (!tb) return;
     // Show the label for the mode the button switches TO.
-    var next = curTheme() === "light" ? "dark" : "light";
+    var next = nextTheme();
     var label = tb.getAttribute(next === "light" ? "data-label-light" : "data-label-dark");
     var txt = tb.querySelector(".btn-text") || tb;
-    if (label) txt.textContent = label;
+    if (label) {
+      txt.textContent = label;
+      tb.setAttribute("aria-label", label);
+    }
   }
 
   function wire() {
     var tb = document.getElementById("theme-toggle");
     if (tb) {
       tb.addEventListener("click", function () {
-        if (curTheme() === "light") {
-          document.documentElement.removeAttribute("data-theme");
-          try { localStorage.setItem("theme", "dark"); } catch (e) {}
-        } else {
-          document.documentElement.setAttribute("data-theme", "light");
-          try { localStorage.setItem("theme", "light"); } catch (e) {}
-        }
+        var next = nextTheme();
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
         updateThemeLabel();
       });
     }

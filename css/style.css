@@ -1,4 +1,25 @@
 :root {
+  color-scheme: light;
+  --bg: #f5f7f5;
+  --text: #24342f;
+  --heading: #162a23;
+  --muted: #52635c;
+  --nav-link: #42584f;
+  --nav-link-hover: #162a23;
+  --card-bg: #ffffff;
+  --card-hover: #ffffff;
+  --border: #d7e2db;
+  --link: #245c51;
+  --link-hover: #153f36;
+  --accent: #387266;
+  --shadow: rgba(26, 54, 43, 0.08);
+  --board-1: rgba(236, 246, 239, 0.97);
+  --board-2: rgba(223, 240, 230, 0.94);
+  --board-3: rgba(209, 232, 219, 0.91);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #1a1c21;
   --text: #d6d9df;
   --heading: #f2f3f5;
@@ -17,26 +38,8 @@
   --board-3: rgba(53, 86, 66, 0.65);
 }
 
-:root[data-theme="light"] {
-  --bg: #f7f8fa;
-  --text: #1f2937;
-  --heading: #0f172a;
-  --muted: #6b7280;
-  --nav-link: #374151;
-  --nav-link-hover: #0f172a;
-  --card-bg: #ffffff;
-  --card-hover: #ffffff;
-  --border: #e5e7eb;
-  --link: #4658e0;
-  --link-hover: #3744c4;
-  --accent: #4658e0;
-  --shadow: rgba(0, 0, 0, 0.07);
-  --board-1: rgba(120, 166, 136, 0.70);
-  --board-2: rgba(154, 192, 166, 0.63);
-  --board-3: rgba(188, 215, 196, 0.56);
-}
-
 html {
+  min-height: 100%;
   scrollbar-gutter: stable;
 }
 
@@ -47,6 +50,11 @@ body {
   color: var(--text);
   transition: background 0.2s ease, color 0.2s ease;
 }
+
+:root:not([data-theme="dark"]) body {
+  background-image: radial-gradient(ellipse at 50% 0, #e6efe9, transparent 37rem);
+}
+
 
 .page {
   max-width: 900px;
@@ -85,7 +93,8 @@ nav a:hover {
   text-decoration: none;
 }
 
-nav a:hover::after {
+nav a:hover::after,
+nav > a[aria-current="page"]::after {
   width: 100%;
 }
 
@@ -111,6 +120,7 @@ nav a:hover::after {
 .toolbar-btn:hover {
   color: var(--nav-link-hover);
   border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
 :root[data-lang="en"] .lang-de,
@@ -178,11 +188,11 @@ nav a:hover::after {
 }
 
 #theme-toggle .btn-icon::before {
-  content: "\2600"; /* sun: dark mode active, tap for light */
+  content: "\263E"; /* Switch to dark mode. */
 }
 
-:root[data-theme="light"] #theme-toggle .btn-icon::before {
-  content: "\263E"; /* moon: light mode active, tap for dark */
+:root[data-theme="dark"] #theme-toggle .btn-icon::before {
+  content: "\2600"; /* Switch to light mode. */
 }
 
 .hero {
@@ -271,20 +281,20 @@ nav a:hover::after {
 
 /* Text colours follow each theme (separate per mode). In dark mode the light
    text gets a soft shadow to lift it off the darker board. */
-:root:not([data-theme="light"]) .hero-text,
-:root:not([data-theme="light"]) .research-text {
+:root[data-theme="dark"] .hero-text,
+:root[data-theme="dark"] .research-text {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 0 9px rgba(0, 0, 0, 0.4);
 }
 
 /* Light mode: lift the dark text off the lighter board with a faint glow,
    and darken the muted lines so they stay legible on the green. */
-:root[data-theme="light"] .hero-text,
-:root[data-theme="light"] .research-text {
+:root:not([data-theme="dark"]) .hero-text,
+:root:not([data-theme="dark"]) .research-text {
   text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
 }
 
-:root[data-theme="light"] .hero-text .muted,
-:root[data-theme="light"] .research-text .muted {
+:root:not([data-theme="dark"]) .hero-text .muted,
+:root:not([data-theme="dark"]) .research-text .muted {
   color: #384452;
 }
 
@@ -333,7 +343,7 @@ h2::before {
   align-self: center;
 }
 
-/* Collapsible section: heading stays, content folds away. Default closed (+). */
+/* Section controls keep the plus/minus affordance. */
 details.collapse > summary {
   list-style: none;
   cursor: pointer;
@@ -361,33 +371,34 @@ details.collapse > summary::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  font-size: 44px;
-  font-weight: 400;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 21px;
   line-height: 1;
   color: var(--accent);
-  transform: translateY(1px);
+  background: color-mix(in srgb, var(--accent) 7%, var(--card-bg));
+  transition: color 0.18s ease, background 0.18s ease;
 }
 
-details.collapse[open] > summary::before {
+details.collapse[open]:not(.is-closing) > summary::before {
   content: "\2212";
 }
 
 details.collapse > summary:hover::before {
   color: var(--link-hover);
+  background: color-mix(in srgb, var(--accent) 13%, var(--card-bg));
 }
 
-/* Smooth expand/collapse: JS wraps the content of each <details> in this. */
+details > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 .collapse-content {
-  overflow: hidden;
-  transition: height 0.3s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .collapse-content {
-    transition: none;
-  }
+  display: flow-root;
 }
 
 p {
@@ -406,13 +417,12 @@ p {
   margin-top: 20px;
   border: 1px solid var(--border);
   box-shadow: 0 10px 30px var(--shadow);
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .card:hover {
   background: var(--card-hover);
-  border-color: var(--accent);
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
 }
 
 a {
@@ -432,26 +442,41 @@ a:hover {
 
 .abstract summary {
   cursor: pointer;
-  color: var(--link);
+  color: var(--muted);
+  font-size: 0.9rem;
   font-weight: 500;
   list-style: none;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
+  min-height: 28px;
 }
 
 .abstract summary::-webkit-details-marker {
   display: none;
 }
 
-.abstract summary::before {
-  content: "\25B6";
-  font-size: 12px;
-  transition: transform 0.2s ease;
+.abstract > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  margin: 0 2px 3px 0;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
 }
 
-.abstract[open] summary::before {
-  transform: rotate(90deg);
+.abstract[open]:not(.is-closing) > summary::after {
+  transform: translateY(3px) rotate(225deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abstract > summary::after {
+    transition: none;
+  }
 }
 
 .abstract summary:hover {

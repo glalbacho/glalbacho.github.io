@@ -97,9 +97,9 @@ NAV = {
     "research": {"en": "Research", "de": "Forschung", "ku": "Lêkolîn"},
     "cv":       {"en": "CV", "de": "Lebenslauf", "ku": "CV"},
 }
-THEME_LIGHT = {"en": "Light mode", "de": "Heller Modus", "ku": "Moda ronî"}
-THEME_DARK  = {"en": "Dark mode", "de": "Dunkler Modus", "ku": "Moda tarî"}
-THEME_ARIA  = {"en": "Theme", "de": "Farbschema", "ku": "Tema"}
+THEME_LIGHT = {"en": "Light mode", "de": "Heller Modus", "ku": "Rengên ronî"}
+THEME_DARK  = {"en": "Dark mode", "de": "Dunkler Modus", "ku": "Rengên tarî"}
+THEME_ARIA  = {"en": "Theme", "de": "Farbschema", "ku": "Rengên rûpelê"}
 LANG_LABEL  = {"en": "Language", "de": "Sprache", "ku": "Ziman"}
 LANG_CODE   = {"en": "EN", "de": "DE", "ku": "KU"}
 LANG_ENDONYM = {"en": "English", "de": "Deutsch", "ku": "Kurmancî"}
@@ -110,7 +110,7 @@ TITLE = {
     "home": {
         "en": "Glal Bacho — PhD Student in Mathematics, RWTH Aachen",
         "de": "Glal Bacho — Doktorand der Mathematik, RWTH Aachen",
-        "ku": "Glal Bacho — Xwendekarê doktorayê di matematîkê de, RWTH Aachen",
+        "ku": "Glal Bacho — Xwendekarê doktorayê di warê matematîkê de, RWTH Aachen",
     },
     "research": {
         "en": "Research · Glal Bacho",
@@ -120,34 +120,34 @@ TITLE = {
     "cv": {
         "en": "CV · Glal Bacho",
         "de": "Lebenslauf · Glal Bacho",
-        "ku": "CV · Glal Bacho",
+        "ku": "Jiyanname (CV) · Glal Bacho",
     },
     "impressum": {
         "en": "Impressum · Glal Bacho",
         "de": "Impressum · Glal Bacho",
-        "ku": "Impressum · Glal Bacho",
+        "ku": "Agahdariyên qanûnî · Glal Bacho",
     },
 }
 DESC = {
     "home": {
         "en": "Glal Bacho, PhD student in mathematics at the Chair of Applied Analysis, RWTH Aachen. Research on nonlinear PDEs, calculus of variations, and topological solitons — bimerons and Hopfions.",
         "de": "Glal Bacho, Doktorand der Mathematik am Lehrstuhl für Angewandte Analysis, RWTH Aachen. Forschung zu nichtlinearen PDEs, Variationsrechnung und topologischen Solitonen — Bimeronen und Hopfionen.",
-        "ku": "Glal Bacho, xwendekarê doktorayê di matematîkê de li Kursiya Analîza Sepandî, RWTH Aachen. Lêkolîn li ser PDE-yên ne-xetî, hesabê varyasyonan û solîtonên topolojîk — bimerons û Hopfions.",
+        "ku": "Glal Bacho, xwendekarê doktorayê di warê matematîkê de li Kursiya Analîza Sepandî, RWTH Aachen. Lêkolîn li ser hevkêşeyên diferansiyel ên qismî yên ne xetî, hesabê varyasyonan û solîtonên topolojîk, bi taybetî bimeron û hopfiyon.",
     },
     "research": {
         "en": "Research of Glal Bacho on topological solitons — variational and blow-up methods for the existence, concentration, and asymptotics of bimerons and Hopfions.",
         "de": "Forschung von Glal Bacho zu topologischen Solitonen — Variations- und Blow-up-Methoden für Existenz, Konzentration und Asymptotik von Bimeronen und Hopfionen.",
-        "ku": "Lêkolîna Glal Bacho li ser solîtonên topolojîk — rêbazên varyasyonel û blow-upê ji bo hebûn, komkirin û asîmptotîka bimerons û Hopfions.",
+        "ku": "Lêkolîna Glal Bacho li ser solîtonên topolojîk — rêbazên varyasyonî û rêbazên blow-upê ji bo lêkolîna hebûn, kombûn û reftara asîmptotîk a bimeron û hopfiyonan.",
     },
     "cv": {
         "en": "Curriculum vitae of Glal Bacho — education and teaching experience in mathematics at RWTH Aachen University.",
         "de": "Lebenslauf von Glal Bacho — Ausbildung und Lehrerfahrung in Mathematik an der RWTH Aachen.",
-        "ku": "CV ya Glal Bacho — perwerde û tecrûbeya dersdayînê di matematîkê de li RWTH Aachen.",
+        "ku": "Jiyannamaya Glal Bacho — xwendin û tecrûbeya dayîna dersên matematîkê li RWTH Aachen.",
     },
     "impressum": {
         "en": "Legal notice (Impressum) for the website of Glal Bacho.",
         "de": "Impressum und Anbieterkennzeichnung der Website von Glal Bacho.",
-        "ku": "Agahdariya qanûnî (Impressum) ji bo malpera Glal Bacho.",
+        "ku": "Agahdariyên qanûnî (Impressum) yên malpera Glal Bacho.",
     },
 }
 OG_TYPE = {"home": "profile", "cv": "profile", "research": "website", "impressum": "website"}
@@ -205,7 +205,8 @@ def build_head(lang, page):
     L.append('  <meta property="og:description" content="%s">' % DESC[page][lang])
     L.append('  <meta property="og:url" content="%s">' % absurl(lang, page))
     L.append('  <meta property="og:image" content="%s">' % IMG)
-    L.append('  <meta property="og:image:alt" content="Portrait of Glal Bacho">')
+    portrait_alt = {"en": "Portrait of Glal Bacho", "de": "Porträt von Glal Bacho", "ku": "Portreya Glal Bacho"}
+    L.append('  <meta property="og:image:alt" content="%s">' % portrait_alt[lang])
     L.append('  <meta property="og:locale" content="%s">' % OG_LOCALE[lang])
     L.append('  <meta name="twitter:card" content="summary">')
     L.append('  <meta name="twitter:title" content="%s">' % TITLE[page][lang])
@@ -245,7 +246,7 @@ def build_nav(lang, page):
         '        <button id="theme-toggle" class="toolbar-btn" type="button" aria-label="%s" data-label-light="%s" data-label-dark="%s">'
             % (THEME_ARIA[lang], THEME_LIGHT[lang], THEME_DARK[lang]),
         '          <span class="btn-icon" aria-hidden="true"></span>',
-        '          <span class="btn-text">%s</span>' % THEME_LIGHT[lang],
+        '          <span class="btn-text">%s</span>' % THEME_DARK[lang],
         "        </button>",
         '        <div class="lang-menu">',
         '          <button id="lang-toggle" class="toolbar-btn" type="button" aria-haspopup="true" aria-expanded="false">',
@@ -264,7 +265,8 @@ def build_footer(lang, page):
     if page == "impressum":
         inner = '<a href="%s">%s</a>' % (path(lang, "home"), BACK_HOME[lang])
     else:
-        inner = '<a href="%s">Impressum</a>' % path(lang, "impressum")
+        label = "Agahdariyên qanûnî" if lang == "ku" else "Impressum"
+        inner = '<a href="%s">%s</a>' % (path(lang, "impressum"), label)
     return "    <footer>\n      <p>\n        %s\n      </p>\n    </footer>" % inner
 
 def build_scripts(page):
